@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>운전면허학원 비교 (2종 보통)</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1d232b; --sub: #5b6674; --line: #e3e7ec;
+    --chip: #eef1f5; --good: #1f7a4d; --goodbg: #e6f4ec; --warn: #9a5b00; --warnbg: #fdf1dc;
+    --bad: #b3261e; --badbg: #fbe9e7; --link: #1a5fb4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171b; --card: #1d2127; --ink: #e8ebef; --sub: #9aa4b1; --line: #2e343c;
+      --chip: #262b33; --good: #6fd19c; --goodbg: #17301f; --warn: #f0b35a; --warnbg: #34280f;
+      --bad: #ff8a80; --badbg: #3a1a18; --link: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 56px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  a { color: var(--link); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 28px 0 8px; }
+  h1 { font-size: 1.55rem; line-height: 1.3; margin: 0 0 6px; }
+  .meta { color: var(--sub); font-size: .9rem; margin: 0; }
+  nav {
+    position: sticky; top: 0; z-index: 5; background: var(--bg);
+    display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; margin: 0 -16px;
+    border-bottom: 1px solid var(--line); scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: none; text-decoration: none; color: var(--ink); background: var(--chip);
+    padding: 6px 12px; border-radius: 999px; font-size: .88rem;
+  }
+  h2 { font-size: 1.2rem; margin: 32px 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .grid { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .g2 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 640px) and (max-width: 959px) { .g3, .g4 { grid-template-columns: repeat(2, 1fr); } }
+
+  .pick .from { font-size: .85rem; color: var(--sub); margin: 0; }
+  .pick .name { font-size: 1.25rem; font-weight: 700; margin: 2px 0 6px; }
+  .pick p { margin: 0; font-size: .95rem; }
+  .note { color: var(--sub); font-size: .88rem; }
+  .callout { background: var(--warnbg); color: var(--ink); border-radius: 12px; padding: 12px 14px; font-size: .93rem; margin-top: 12px; }
+  .callout b { color: var(--warn); }
+
+  .badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--sub); white-space: nowrap; }
+  .b-good { background: var(--goodbg); color: var(--good); }
+  .b-warn { background: var(--warnbg); color: var(--warn); }
+  .b-bad { background: var(--badbg); color: var(--bad); }
+
+  .school h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .school .area { font-size: .85rem; color: var(--sub); font-weight: 400; }
+  dl { margin: 0; }
+  .row { display: grid; grid-template-columns: 84px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .93rem; }
+  .row:first-of-type { border-top: 0; }
+  dt { color: var(--sub); font-size: .85rem; }
+  dd { margin: 0; }
+  .price { font-weight: 700; }
+  .tel { text-decoration: none; font-weight: 600; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--sub); font-size: 1.2rem; font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  .dbody { padding: 0 16px 14px; font-size: .94rem; }
+  .dbody h4 { font-size: .9rem; margin: 14px 0 4px; color: var(--sub); }
+  .dbody ul { margin: 0; padding-left: 1.1em; }
+  .dbody li { margin: 3px 0; }
+
+  .steps { counter-reset: s; list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .steps .when { font-weight: 700; font-size: .9rem; }
+
+  .check { list-style: none; margin: 0; padding: 0; }
+  .check li { padding: 10px 0 10px 30px; position: relative; border-top: 1px solid var(--line); font-size: .95rem; }
+  .check li:first-child { border-top: 0; padding-top: 0; }
+  .check li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 16px; height: 16px; border: 2px solid var(--sub); border-radius: 4px; }
+  .check li:first-child::before { top: 3px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-top: 1px solid var(--line); }
+  th { white-space: nowrap; color: var(--sub); font-weight: 600; width: 30%; }
+  .src a { word-break: break-all; }
+  footer { margin-top: 36px; color: var(--sub); font-size: .82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>운전면허학원 비교<br><span style="font-size:.8em;font-weight:600">2종 보통 자동</span></h1>
+  <p class="meta">2026-12-27 조사 · 출발지 마포역 쪽 또는 창동역 쪽 · 목표: 매일 다녀서 빨리 따기</p>
+</header>
+
+<nav>
+  <a href="#pick">결론</a>
+  <a href="#compare">한눈에 비교</a>
+  <a href="#detail">학원별 정리</a>
+  <a href="#plan">빨리 따는 일정</a>
+  <a href="#call">전화로 확인할 것</a>
+  <a href="#etc">제외·출처</a>
+</nav>
+
+<section id="pick">
+  <h2>결론</h2>
+  <div class="grid g3">
+    <div class="card pick">
+      <p class="from">마포역 쪽에서 다니면</p>
+      <p class="name">서울자동차 <span class="badge b-good">★ 4.6</span></p>
+      <p>마포역에서 5호선 한 번이면 발산역. 셔틀 시간에 매이지 않고 주말 수업도 있다.</p>
+    </div>
+    <div class="card pick">
+      <p class="from">창동역 쪽에서 지내며 다니면</p>
+      <p class="name">녹천자동차 <span class="badge b-bad">★ 2.9</span></p>
+      <p>창동역에서 1호선 한 정거장(녹천역), 역에서 200m. 다만 강사 태도 불만 후기가 많다.</p>
+    </div>
+    <div class="card pick">
+      <p class="from">셔틀로 다니면</p>
+      <p class="name">정다운자동차 <span class="badge b-good">★ 4.8</span></p>
+      <p>1호차가 공덕역·대흥역에 선다. 후기가 가장 좋지만 학원이 파주라 셔틀 시간이 길 수 있다.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>참고</b> 올리브(파주)도 공덕역·마포역 셔틀이 있지만 2종 보통은 일요일 교육이 없다. 처음 후보였던 <b>신도림은 2026-03-27 폐업</b>, 마포에 있던 <b>성산은 2019년 폐원</b>.
+  </div>
+</section>
+
+<section id="compare">
+  <h2>한눈에 비교</h2>
+  <div class="grid g4">
+
+    <article class="card school">
+      <h3>서울자동차 <span class="area">서울 강서</span></h3>
+      <dl>
+        <div class="row"><dt>마포역에서</dt><dd><span class="badge b-good">◎</span> 5호선 마포역 → 발산역, 환승 없음 (30분대 추정)</dd></div>
+        <div class="row"><dt>창동역에서</dt><dd><span class="badge b-bad">✕</span></dd></div>
+        <div class="row"><dt>수강료</dt><dd><span class="price">948,400원</span><br><span class="note">교육 819,500 + 시험비·보험료·연습면허</span></dd></div>
+        <div class="row"><dt>운영</dt><dd>평일 08:40–20:50<br>토 1·2교시, 일·공휴일 1–4교시</dd></div>
+        <div class="row"><dt>평점</dt><dd><span class="badge b-good">4.6</span> <span class="note">리뷰 290</span></dd></div>
+        <div class="row"><dt>시험</dt><dd>학원 자체 시험 매일</dd></div>
+        <div class="row"><dt>전화</dt><dd><a class="tel" href="tel:0226656961">02-2665-6961</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="card school">
+      <h3>녹천자동차 <span class="area">서울 노원</span></h3>
+      <dl>
+        <div class="row"><dt>마포역에서</dt><dd><span class="badge b-warn">△</span> 5호선 → 종로3가 1호선 환승 → 녹천역 (1시간 가까이 추정)</dd></div>
+        <div class="row"><dt>창동역에서</dt><dd><span class="badge b-good">◎</span> 1호선 한 정거장, 셔틀 1호차도 창동 경유</dd></div>
+        <div class="row"><dt>수강료</dt><dd><span class="price">891,000원</span><br><span class="note">검정료 포함, 보험료 별도</span></dd></div>
+        <div class="row"><dt>운영</dt><dd>평일 08:30–21:10<br>토·일 08:30–17:10</dd></div>
+        <div class="row"><dt>평점</dt><dd><span class="badge b-bad">2.9</span> <span class="note">리뷰 88</span></dd></div>
+        <div class="row"><dt>시험</dt><dd>학원에서 기능·도로 검정</dd></div>
+        <div class="row"><dt>전화</dt><dd><a class="tel" href="tel:029033131">02-903-3131</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="card school">
+      <h3>정다운자동차 <span class="area">경기 파주</span></h3>
+      <dl>
+        <div class="row"><dt>마포역에서</dt><dd><span class="badge">○</span> 1호차 셔틀 공덕역·대흥역</dd></div>
+        <div class="row"><dt>창동역에서</dt><dd><span class="badge b-bad">✕</span></dd></div>
+        <div class="row"><dt>수강료</dt><dd><span class="price">891,000원</span><br><span class="note">검정료 포함</span></dd></div>
+        <div class="row"><dt>운영</dt><dd class="note">확인 못 함</dd></div>
+        <div class="row"><dt>평점</dt><dd><span class="badge b-good">4.8</span> <span class="note">리뷰 96</span></dd></div>
+        <div class="row"><dt>시험</dt><dd>학원 검정</dd></div>
+        <div class="row"><dt>전화</dt><dd class="note">확인 못 함</dd></div>
+      </dl>
+    </article>
+
+    <article class="card school">
+      <h3>올리브자동차 <span class="area">경기 파주</span></h3>
+      <dl>
+        <div class="row"><dt>마포역에서</dt><dd><span class="badge">○</span> 셔틀 공덕역·마포역</dd></div>
+        <div class="row"><dt>창동역에서</dt><dd><span class="badge b-bad">✕</span></dd></div>
+        <div class="row"><dt>수강료</dt><dd><span class="price">891,000원</span><br><span class="note">검정료 포함, 보험료·인지대 별도</span></dd></div>
+        <div class="row"><dt>운영</dt><dd>평일 07:45–18:00<br>토 07:45–16:00<br><b>일요일 2종 보통 교육 없음</b></dd></div>
+        <div class="row"><dt>평점</dt><dd><span class="badge">별점 없음</span> <span class="note">자체 표기 리뷰 4,365+</span></dd></div>
+        <div class="row"><dt>시험</dt><dd>학원 검정, 필기는 서부면허시험장(셔틀 이동)</dd></div>
+        <div class="row"><dt>전화</dt><dd><a class="tel" href="tel:0319488600">031-948-8600</a></dd></div>
+      </dl>
+    </article>
+
+  </div>
+  <p class="note">이동 시간은 지하철 노선을 보고 어림한 값. 서울자동차 수강료는 출처마다 다름(공식 948,400원 총액 / 경찰청 신고 929,500원) → 전화로 총액 확인. 나머지 수강료는 경찰청 신고(2026년 3분기) 또는 학원 홈페이지 기준.</p>
+</section>
+
+<section id="detail">
+  <h2>학원별 정리</h2>
+
+  <details>
+    <summary>서울자동차운전전문학원 (강서) <span class="badge b-good">4.6</span></summary>
+    <div class="dbody">
+      <p class="note">서울 강서구 남부순환로 222 (외발산동)</p>
+      <h4>교통·셔틀</h4>
+      <ul>
+        <li>마포역 5호선 → 발산역(13정거장). 발산역 7번 출구에서 8호차 셔틀을 탈 수 있다는 제3자 자료가 있음</li>
+        <li>셔틀 12개 노선, “강서·양천·영등포·동작·당산·마포·부천” 운행(공식). 11호차가 신촌·홍대입구·합정·망원·마포구청을 지난다는 제3자 자료</li>
+        <li>공식 셔틀 예약 사이트는 열리지 않아 마포역·공덕역 정류장 여부는 확인 못 함</li>
+      </ul>
+      <h4>수강료 내역 (공식)</h4>
+      <ul>
+        <li>학과 49,500(3시간) + 장내 308,000(4시간) + 도로 462,000(6시간) = 819,500</li>
+        <li>장내·도로 응시료 각 55,000, 보험료 14,900, 연습면허 4,000 별도</li>
+        <li>장내기능 1교시 08:40–10:30 … 6교시 19:00–20:50</li>
+      </ul>
+      <h4>후기</h4>
+      <ul>
+        <li><span class="badge b-good">좋음</span> 강사가 친절하고 설명이 명확하다는 평이 많음. 시험 전날 올려 주는 코스 영상으로 복습, 새 차라 잘 나간다는 후기 (2026-11·12)</li>
+        <li><span class="badge b-bad">아쉬움</span> 강사마다 방식이 달라 헷갈렸고 도로주행 불합격 뒤 질책을 들었다는 1점 후기 1건 (2025-08)</li>
+        <li>장내 주차가 어렵다는 언급, 도로주행 2–3회 만에 붙었다는 후기도 있음</li>
+        <li>셔틀·예약 대기·시설 불만은 보이는 후기에 없음</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>녹천자동차운전전문학원 (노원 월계동) <span class="badge b-bad">2.9</span></summary>
+    <div class="dbody">
+      <p class="note">서울 노원구 마들로5길 91 (월계동)</p>
+      <h4>교통·셔틀</h4>
+      <ul>
+        <li>1호선 녹천역 0.2km, 4호선 창동역 1.2km, 7호선 중계역 1.2km</li>
+        <li>셔틀 7개 호차. 1호차 월계·공릉·하계·중계·노원·마들·수락·<b>창동</b>, 7호차 우이·4.19·화계·미아·수유·쌍문. 탑승 전 학원 연락 필요. 마포 셔틀 없음</li>
+        <li>실적(경찰청 2026년 3분기): 정원 360명, 졸업생 6,923명, 인피사고율 0.09%</li>
+      </ul>
+      <h4>후기 (1점과 5점으로 갈림)</h4>
+      <ul>
+        <li><span class="badge b-bad">아쉬움</span> 강사가 강압적이고 비꼬거나 큰 소리를 냈다는 1점 후기 여러 건 (2026-05, 09). 도로주행 감독관이 불친절했다는 후기 (2026-08)</li>
+        <li><span class="badge b-good">좋음</span> 처음엔 무뚝뚝해도 얘기해 보면 편하게 대해 준다는 평, 기능·도로 모두 한 번에 붙었다는 후기 (2026-05, 08)</li>
+        <li>강사 편차가 크다는 것이 공통점</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>정다운자동차운전전문학원 (파주 금릉동) <span class="badge b-good">4.8</span></summary>
+    <div class="dbody">
+      <p class="note">경기 파주시 중앙로 80 (금릉동)</p>
+      <h4>셔틀</h4>
+      <ul>
+        <li>9개 호차. 1호차 “마포·서대문·은평 방면”, 승차 지점에 <b>공덕역·대흥역</b>·새절역·응암역 등</li>
+        <li>셔틀 시간은 학원 문의. 전날 문자로 탑승 안내한다는 후기</li>
+        <li>특수면허(트레일러·1종 대형·2종 소형) 3일 단기 패키지로도 알려진 곳</li>
+      </ul>
+      <h4>후기</h4>
+      <ul>
+        <li><span class="badge b-good">좋음</span> 강사·데스크·셔틀 기사 모두 친절. 도로주행 코스가 쉽다는 평 2건. 휴가 4일 내서 한 번에 붙었다, 5일 만에 붙었다는 후기 (2026-04, 08)</li>
+        <li><span class="badge b-bad">아쉬움</span> 예약이 조금 힘들다는 후기 (2026-03). 구체적 내용 없는 1점 후기 1건 (2026-12)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>올리브자동차운전전문학원 (파주 탄현) <span class="badge">별점 없음</span></summary>
+    <div class="dbody">
+      <p class="note">경기 파주시 탄현면 장릉로 5-23</p>
+      <h4>셔틀</h4>
+      <ul>
+        <li>무료. 5호선 셔틀 운행역에 <b>공덕역·마포역</b>, 마포구 탑승지에 대흥동·공덕동·아현동·용강동·마포동</li>
+        <li>셔틀 예약은 등록할 때 함께, 교육 하루 전 기사가 탑승 시간을 알려 줌</li>
+      </ul>
+      <h4>수강료 내역</h4>
+      <ul>
+        <li>학과 66,000 + 장내 286,000 + 도로 429,000 + 기능검정 55,000 + 도로검정 55,000 = 891,000</li>
+        <li>최단 3일 합격이라고 표기, 실제 기간은 예약 상황에 따라 다름. 2종 보통 신차(베뉴) 입고</li>
+      </ul>
+      <h4>후기</h4>
+      <ul>
+        <li>홈페이지에 네이버 리뷰 6건만 보임: 강사 친절, 셔틀 편리, 3일–1주일 안에 합격, 주말 수업 가능 (모두 긍정, 날짜·별점 없음)</li>
+        <li>후기 게시판은 연예인 합격 소식 위주라 일반 수강생 후기로 보기 어려움</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section id="plan">
+  <h2>빨리 따는 일정</h2>
+  <div class="card">
+    <p style="margin-top:0">2종 보통 = 학과 3시간 + 장내기능 4시간 + 도로주행 6시간. 매일 가면 빠르면 <b>3–4일</b>.</p>
+    <ol class="steps">
+      <li><span class="when">미리</span><span>학과교육 3시간 → <b>서부면허시험장</b>(상암)에서 필기시험·신체검사. 필기는 문제은행 앱으로 하루 이틀 준비</span></li>
+      <li><span class="when">1일차</span><span>장내기능 4시간 → 학원 기능시험 → 합격하면 연습면허</span></li>
+      <li><span class="when">2일차</span><span>도로주행 교육 (하루 교육시간 상한이 있어 나눠 받음)</span></li>
+      <li><span class="when">3일차</span><span>남은 도로주행 → 학원 도로주행 시험 → 면허 발급</span></li>
+    </ol>
+  </div>
+  <div class="callout">
+    <b>주의</b> 불합격하면 3일 뒤 재응시(비용 별도). 지금(12월 말–2월)은 <b>성수기</b>라 수능 끝난 학생·대학생이 몰리고, 신도림 폐업으로 남은 학원에 수강생이 몰렸을 수 있다. 예약이 밀리면 매일 가도 빨리 안 끝난다.
+  </div>
+</section>
+
+<section id="call">
+  <h2>전화로 확인할 것</h2>
+  <div class="card">
+    <ul class="check">
+      <li>시험비·보험료·연습면허비까지 넣은 <b>총액</b></li>
+      <li>지금 등록하면 장내기능·도로주행을 <b>가장 빨리 며칠에</b> 잡을 수 있는지, 연달아 잡히는지</li>
+      <li>하루 최대 몇 시간까지 받을 수 있는지</li>
+      <li>시험 예약이 교육 다음 날 바로 되는지</li>
+      <li>셔틀: 서울자동차는 발산역·마포역·공덕역 쪽 노선, 녹천은 창동역 근처 정류장, 정다운·올리브는 공덕역 셔틀 시간과 학원까지 걸리는 시간</li>
+      <li>필기를 먼저 붙고 와야 등록되는지</li>
+    </ul>
+  </div>
+</section>
+
+<section id="etc">
+  <h2>제외한 곳 · 출처</h2>
+
+  <details>
+    <summary>제외한 곳 (4곳)</summary>
+    <div class="dbody">
+      <table>
+        <tr><th>신도림 (구로)</th><td>2026-03-27 폐업. 구로구청 저류조 사업으로 부지 사용 불가, 수강생 감소</td></tr>
+        <tr><th>성산 (옛 마포)</th><td>2019년 폐원. 지금 같은 이름 사이트는 고양 식사동 학원(891,000원, 셔틀 마포구청역·합정역·망원 경유)</td></tr>
+        <tr><th>서서울</th><td>마포역·공덕역·대흥역이 “특별관리 픽업지역”이지만 고정 노선이 아니라 1–3시간 전 전화 호출 방식</td></tr>
+        <tr><th>신진 (파주 월롱)</th><td>2호차가 “용산·마포·합정 방면”이라고만 나오고 셔틀 상세 확인 못 함. 1·2종 보통 780,000원(부가세 별도)</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details>
+    <summary>출처</summary>
+    <div class="dbody src">
+      <ul>
+        <li>서울자동차: <a href="https://www.seouldriver.co.kr/">공식 사이트</a> · <a href="https://www.seouldriver.co.kr/tuition/online/">온라인 입학</a> · <a href="https://www.seouldriver.co.kr/notice/flex/">합격후기</a> · <a href="https://app.drivingplus.me/academy/96/x">드라이빙플러스</a> · <a href="https://www.drivingzone.co.kr/academy/%EC%84%9C%EC%9A%B8%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90-96">드라이빙존 셔틀 정보</a></li>
+        <li>녹천: <a href="https://app.drivingplus.me/academy/159/x">드라이빙플러스</a></li>
+        <li>정다운: <a href="https://app.drivingplus.me/academy/91/x">드라이빙플러스</a> · <a href="https://www.driverpick.co.kr/sub/sub_school.php?sh_no=379">운전면허픽</a> · <a href="https://www.job-post.co.kr/news/articleView.html?idxno=68217">잡포스트 기사</a></li>
+        <li>올리브: <a href="https://www.olivedriving.co.kr/">공식 사이트</a> · <a href="https://www.olivedriving.co.kr/shuttle/guide">셔틀 안내</a> · <a href="https://www.olivedriving.co.kr/tuition/fee/new">수강료</a> · <a href="https://www.olivedriving.co.kr/community/review">후기 게시판</a></li>
+        <li>신도림 폐업: <a href="https://v.daum.net/v/20260406153958851">다음(중앙일보)</a> · <a href="https://www.koreadaily.com/article/20260405233839629">미주중앙일보</a> · <a href="https://www.incheonilbo.com/news/articleView.html?idxno=1334145">인천일보</a></li>
+        <li>성산: <a href="http://www.sungsancar.com/new/">고양 성산 공식 사이트</a></li>
+        <li>기타: <a href="https://www.seouldta.com/page/page13">서서울 셔틀 안내</a> · <a href="https://1644-8677.com/">신진자동차</a> · <a href="https://app.drivingplus.me/academy/recommend/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EB%A7%88%ED%8F%AC%EA%B5%AC">드라이빙플러스 마포구 비교</a></li>
+      </ul>
+      <h4>조사 메모</h4>
+      <ul>
+        <li>네이버 블로그·플레이스 후기는 읽지 못함. 후기는 드라이빙플러스와 학원 게시판의 최근 5건 안팎 기준이라 전체 분포를 대표하지 않음</li>
+        <li>드라이빙플러스 리뷰 수는 페이지마다 다르게 나와 목록 페이지 수치 사용</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<footer>2026-12-27 조사 기준. 수강료·셔틀·운영시간은 바뀔 수 있으니 등록 전 학원에 전화로 확인.</footer>
+
+</div>
+</body>
+</html>
