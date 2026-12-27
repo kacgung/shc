@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>미야코지마 가족여행 안내</title>
+<style>
+:root{
+  --bg:#f6f7f5; --card:#ffffff; --ink:#1d2a31; --sub:#5b6b73; --line:#e3e7e5;
+  --sea:#0d7a86; --sea-soft:#e3f2f3; --warn:#b7410e; --warn-soft:#fbeee7;
+  --ok:#2f7d4f; --ok-soft:#e6f3ea; --opt:#6b5ca5; --opt-soft:#efecf7;
+  --r:14px; --fs:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--sea)}
+h1,h2,h3{line-height:1.3;margin:0}
+h2{font-size:1.45rem;margin:4px 0 14px}
+h3{font-size:1.15rem;margin:0 0 8px}
+p{margin:0 0 10px}
+small,.sub{color:var(--sub);font-size:.88rem}
+b,strong{font-weight:700}
+.ja{color:var(--sub);font-size:.85em;white-space:nowrap}
+
+/* 머리 */
+header{background:var(--sea);color:#fff;padding:18px 18px 16px;padding-top:max(18px,env(safe-area-inset-top))}
+header h1{font-size:1.35rem}
+header .meta{opacity:.9;font-size:.95rem;margin-top:4px}
+
+/* 탭 메뉴 */
+nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+nav ul{display:flex;gap:4px;margin:0;padding:8px 10px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);
+  font-size:1rem;white-space:nowrap}
+nav a[aria-current="page"]{background:var(--sea);color:#fff}
+
+main{padding:18px 14px 60px;max-width:820px;margin:0 auto}
+section{display:none}
+section.on{display:block}
+.no-js section{display:block;margin-bottom:40px}
+
+/* 카드 */
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.grid{display:grid;gap:12px}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:.95rem}
+.updated{color:var(--sub);font-size:.85rem;margin:-4px 0 14px}
+
+/* D-day */
+.dday{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dday .num{font-size:2.4rem;font-weight:800;color:var(--sea);line-height:1}
+
+/* 날짜 요약 카드 */
+.day-sum{display:block;text-decoration:none;color:inherit}
+.day-sum .d{font-weight:700;color:var(--sea)}
+.day-sum .t{font-weight:700;margin:2px 0 4px}
+
+/* 꼭 알아둘 것 */
+.must{margin:0;padding:0;list-style:none;counter-reset:m}
+.must li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line)}
+.must li:last-child{border-bottom:0}
+.must li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:10px;width:28px;height:28px;
+  border-radius:50%;background:var(--sea-soft);color:var(--sea);font-weight:700;text-align:center;line-height:28px;font-size:.9rem}
+
+/* 날짜 선택 */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 14px;padding:0 14px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;
+  font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;text-align:center;line-height:1.3}
+.chips button span{display:block;font-size:.8rem;color:var(--sub)}
+.chips button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.chips button[aria-pressed="true"] span{color:#e6f4f5}
+.day{display:none}
+.day.on{display:block}
+.no-js .day{display:block}
+.day-head{margin-bottom:12px}
+.day-head .area{color:var(--sub);font-size:.95rem}
+
+/* 시간표 */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:4.2em 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--sea)}
+.tl .what{font-weight:700}
+.tl .memo{color:var(--sub);font-size:.92rem;margin-top:2px}
+.tl .acts{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.tl li.key .time{color:var(--warn)}
+
+/* 꼬리표·버튼 */
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;vertical-align:2px;margin-left:4px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.plan{background:var(--sea-soft);color:var(--sea)}
+.tag.opt{background:var(--opt-soft);color:var(--opt)}
+.tag.todo{background:var(--warn-soft);color:var(--warn)}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--sea-soft);
+  color:var(--sea);text-decoration:none;font-size:.9rem;font-weight:600}
+.btn.tel{background:var(--ok-soft);color:var(--ok)}
+
+/* 정보 목록 (표 대신) */
+.kv{margin:0}
+.kv div{display:grid;grid-template-columns:6.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv div:last-child{border-bottom:0}
+.kv dt{color:var(--sub);font-size:.92rem}
+.kv dd{margin:0}
+.big{font-size:1.2rem;font-weight:800;letter-spacing:.02em}
+
+.placeholder{border:2px dashed var(--line);border-radius:var(--r);padding:18px;color:var(--sub);text-align:center;margin-bottom:14px}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin:4px 0}
+
+footer{text-align:center;color:var(--sub);font-size:.8rem;padding:10px 14px 30px}
+
+/* 태블릿 */
+@media (min-width:640px){
+  .grid.c2{grid-template-columns:1fr 1fr}
+  .tl li{grid-template-columns:5em 1fr}
+}
+/* PC: 왼쪽 메뉴 */
+@media (min-width:1000px){
+  body{display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
+  header{grid-column:1/-1;padding:22px 32px}
+  nav{position:sticky;top:0;align-self:start;height:100vh;border-bottom:0;border-right:1px solid var(--line)}
+  nav ul{flex-direction:column;padding:18px 14px;overflow:visible}
+  nav a{border-radius:10px;padding:10px 14px}
+  main{padding:28px 32px 80px;margin:0;max-width:860px;width:100%}
+  .chips{margin:0 0 16px;padding:0}
+  .grid.c4{grid-template-columns:repeat(4,1fr)}
+  footer{grid-column:2}
+}
+</style>
+</head>
+<body class="no-js">
+
+<header>
+  <h1>미야코지마 가족여행</h1>
+  <div class="meta">2027. 1. 23(토) – 1. 26(화) · 3박 4일 · 10명</div>
+</header>
+
+<nav aria-label="메뉴">
+  <ul>
+    <li><a href="#home">홈</a></li>
+    <li><a href="#schedule">일정</a></li>
+    <li><a href="#move">이동</a></li>
+    <li><a href="#stay">숙소</a></li>
+    <li><a href="#eat">먹기</a></li>
+    <li><a href="#play">놀기</a></li>
+    <li><a href="#pack">준비물</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ===================== 홈 ===================== -->
+<section id="sec-home">
+  <div class="notice">초안입니다. 일정·식당은 바뀔 수 있어요. <span class="tag ok">예약</span>는 확정, <span class="tag plan">예정</span>는 제안이에요.</div>
+  <p class="updated">v01 · 2026-12-27 첫 초안</p>
+
+  <div class="card dday">
+    <span class="num" id="dday">D-27</span>
+    <span id="dday-label">출발까지 <span class="sub">(1/23 오전 8:15 인천 출발)</span></span>
+  </div>
+
+  <h2>날짜별 요약</h2>
+  <div class="grid c2 c4">
+    <a class="card day-sum" href="#schedule" data-day="d1">
+      <div class="d">1/23 토</div><div class="t">도착 · 이라부섬</div>
+      <div class="sub">렌터카 → 소바 점심 → 바닷가 → 16시 체크인</div>
+    </a>
+    <a class="card day-sum" href="#schedule" data-day="d2">
+      <div class="d">1/24 일</div><div class="t">섬 북쪽</div>
+      <div class="sub">스나야마 비치 · 이케마 대교 · 기념품</div>
+    </a>
+    <a class="card day-sum" href="#schedule" data-day="d3">
+      <div class="d">1/25 월</div><div class="t">섬 남쪽 · 온천</div>
+      <div class="sub">마에하마 비치 · 시기라 황금 온천</div>
+    </a>
+    <a class="card day-sum" href="#schedule" data-day="d4">
+      <div class="d">1/26 화</div><div class="t">귀국</div>
+      <div class="sub">9:15 숙소 출발 · 12:00 비행기</div>
+    </a>
+  </div>
+
+  <h2 style="margin-top:22px">꼭 알아둘 것</h2>
+  <div class="card">
+    <ol class="must">
+      <li><b>도착·출발 공항은 시모지시마 공항</b>이에요. 미야코 공항이 아니에요.</li>
+      <li><b>수영복</b>을 꼭 챙기세요. 온천 노천탕은 수영복을 입고 들어가요.</li>
+      <li>마지막 날 <b>아침 9:15에 숙소 출발</b>. 렌터카를 10:00에 반납해요.</li>
+      <li>위탁 수하물은 <b>1인 15kg</b>까지예요. 기내 10kg 1개.</li>
+      <li>공항 집합 시각 <span class="tag todo">정할 것</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 일정 ===================== -->
+<section id="sec-schedule">
+  <h2>일정</h2>
+  <div class="chips" role="group" aria-label="날짜 선택">
+    <button type="button" data-day="d1" aria-pressed="true">1/23<span>토</span></button>
+    <button type="button" data-day="d2" aria-pressed="false">1/24<span>일</span></button>
+    <button type="button" data-day="d3" aria-pressed="false">1/25<span>월</span></button>
+    <button type="button" data-day="d4" aria-pressed="false">1/26<span>화</span></button>
+  </div>
+
+  <!-- 1/23 -->
+  <div class="day on" id="d1">
+    <div class="card">
+      <div class="day-head"><h3>1/23(토) 도착</h3><div class="area">이라부섬 · 시모지섬 → 히라라</div></div>
+      <ol class="tl">
+        <li class="key"><div class="time">08:15</div><div><div class="what">인천 출발 LJ479 <span class="tag ok">예약</span></div><div class="memo">진에어 · 예약번호 GN323X</div></div></li>
+        <li><div class="time">10:50</div><div><div class="what">시모지시마 공항 도착 <span class="ja">みやこ下地島空港</span></div><div class="memo">입국 수속</div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=みやこ下地島空港" target="_blank" rel="noopener">지도</a></div></div></li>
+        <li class="key"><div class="time">11:00</div><div><div class="what">렌터카 2대 받기 <span class="tag ok">예약</span></div><div class="memo">공항에서 무료 픽업 차로 5분 · 7인승 2대</div>
+          <div class="acts"><a class="btn" href="#move">렌터카 정보</a></div></div></li>
+        <li><div class="time">12:00</div><div><div class="what">점심: 이라부 소바 <span class="tag plan">예정</span></div><div class="memo">가메 또는 유라리 · 줄이 길면 다른 곳으로</div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=伊良部そば+かめ+宮古島" target="_blank" rel="noopener">가메 지도</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=伊良部そば+ゆらり+宮古島" target="_blank" rel="noopener">유라리 지도</a></div></div></li>
+        <li><div class="time">13:00</div><div><div class="what">시모지섬 바닷가 <span class="tag plan">예정</span></div><div class="memo">17END → 도리이케 → 사와다노하마</div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=17END+下地島" target="_blank" rel="noopener">17END</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=通り池+下地島" target="_blank" rel="noopener">도리이케</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=佐和田の浜" target="_blank" rel="noopener">사와다노하마</a></div></div></li>
+        <li><div class="time">14:30</div><div><div class="what">이라부 대교 건너 히라라로</div><div class="memo">약 30분</div></div></li>
+        <li><div class="time">15:15</div><div><div class="what">장보기 <span class="tag plan">예정</span></div><div class="memo">이온타운 미야코 미나미 · 아침거리·물·음료</div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=イオンタウン宮古南" target="_blank" rel="noopener">지도</a></div></div></li>
+        <li class="key"><div class="time">16:00</div><div><div class="what">숙소 체크인 <span class="tag ok">예약</span></div><div class="memo">셀프 체크인 · 무료 주차</div>
+          <div class="acts"><a class="btn" href="#stay">숙소 정보</a></div></div></li>
+        <li><div class="time">18:00</div><div><div class="what">저녁: 시마오뎅 다카라 <span class="tag todo">예약할 것</span></div><div class="memo">1957년부터 한 오뎅집</div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=島おでん+たから+宮古島" target="_blank" rel="noopener">지도</a></div></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 1/24 -->
+  <div class="day" id="d2">
+    <div class="card">
+      <div class="day-head"><h3>1/24(일) 섬 북쪽</h3><div class="area">스나야마 · 이케마섬</div></div>
+      <ol class="tl">
+        <li><div class="time">09:30</div><div><div class="what">스나야마 비치 <span class="tag plan">예정</span></div><div class="memo">바위 아치 · 모래언덕을 걸어 내려가요</div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=砂山ビーチ+宮古島" target="_blank" rel="noopener">지도</a></div></div></li>
+        <li><div class="time">10:30</div><div><div class="what">유키시오 뮤지엄 <span class="tag plan">예정</span></div><div class="memo">눈소금 · 소금 아이스크림</div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=雪塩ミュージアム+宮古島" target="_blank" rel="noopener">지도</a></div></div></li>
+        <li><div class="time">11:30</div><div><div class="what">이케마 대교 · 이케마섬 <span class="tag plan">예정</span></div>
+          <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=池間大橋" target="_blank" rel="noopener">지도</a></div></div></li>
+        <li><div class="time">12:30</div><div><div class="what">점심 <span class="tag plan">예정</span></div><div class="memo">작성 예정</div></div></li>
+        <li><div class="time">14:30</div><div><div class="what">시마노에키 미야코 · 기념품</div><div class="memo">작성 예정</div></div></li>
+      </ol>
+    </div>
+    <div class="placeholder">1/24 나머지 일정 · 선택 일정(서핑·나이트 투어) 작성 예정</div>
+  </div>
+
+  <!-- 1/25 -->
+  <div class="day" id="d3">
+    <div class="card">
+      <div class="day-head"><h3>1/25(월) 섬 남쪽 · 온천</h3><div class="area">구리마 · 마에하마 · 시기라</div></div>
+      <ol class="tl">
+        <li><div class="time">09:30</div><div><div class="what">구리마 대교 · 류구조 전망대 <span class="tag plan">예정</span></div></div></li>
+        <li><div class="time">10:30</div><div><div class="what">요나하 마에하마 비치 <span class="tag plan">예정</span></div><div class="memo">7km 백사장</div></div></li>
+        <li class="key"><div class="time">16:00</div><div><div class="what">시기라 황금 온천 <span class="tag plan">예정</span></div><div class="memo">수영복을 입고 가족이 함께 들어가요</div>
+          <div class="acts"><a class="btn" href="#play">온천 정보</a></div></div></li>
+      </ol>
+    </div>
+    <div class="placeholder">1/25 나머지 일정 작성 예정</div>
+  </div>
+
+  <!-- 1/26 -->
+  <div class="day" id="d4">
+    <div class="card">
+      <div class="day-head"><h3>1/26(화) 귀국</h3><div class="area">히라라 → 시모지섬</div></div>
+      <ol class="tl">
+        <li><div class="time">08:00</div><div><div class="what">짐 싸기 · 아침</div></div></li>
+        <li class="key"><div class="time">09:15</div><div><div class="what">숙소 출발</div><div class="memo">체크아웃 10:00보다 일찍 나가요</div></div></li>
+        <li class="key"><div class="time">10:00</div><div><div class="what">렌터카 2대 반납 <span class="tag ok">예약</span></div><div class="memo">요금은 이때 현지에서 결제</div></div></li>
+        <li class="key"><div class="time">11:10</div><div><div class="what">탑승 수속 마감</div><div class="memo">출발 50분 전</div></div></li>
+        <li><div class="time">12:00</div><div><div class="what">시모지시마 출발 LJ480 <span class="tag ok">예약</span></div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 이동 ===================== -->
+<section id="sec-move">
+  <h2>이동</h2>
+  <div class="grid c2">
+    <div class="card">
+      <h3>비행기 <span class="tag ok">예약</span></h3>
+      <dl class="kv">
+        <div><dt>예약번호</dt><dd class="big">GN323X</dd></div>
+        <div><dt>가는 편</dt><dd><b>1/23 08:15</b> 인천 → 시모지시마 10:50<br><small>진에어 LJ479</small></dd></div>
+        <div><dt>오는 편</dt><dd><b>1/26 12:00</b> 시모지시마 → 인천<br><small>진에어 LJ480</small></dd></div>
+        <div><dt>수하물</dt><dd>기내 10kg 1개 · 위탁 15kg</dd></div>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>렌터카 2대 <span class="tag ok">예약</span></h3>
+      <dl class="kv">
+        <div><dt>1호차</dt><dd><b>JU000091924</b><br><small>7인승 · 카시트 있음</small></dd></div>
+        <div><dt>2호차</dt><dd><b>JQ000231826</b><br><small>7인승</small></dd></div>
+        <div><dt>받기</dt><dd>1/23 11:00</dd></div>
+        <div><dt>반납</dt><dd>1/26 10:00</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="placeholder">누가 어느 차 · 운전자 · 점포 위치 작성 예정</div>
+</section>
+
+<!-- ===================== 숙소 ===================== -->
+<section id="sec-stay">
+  <h2>숙소</h2>
+  <div class="card">
+    <h3>아파트먼트 호텔 11 미야코지마 <span class="tag ok">예약</span></h3>
+    <dl class="kv">
+      <div><dt>체크인</dt><dd><b>16:00</b> (셀프)</dd></div>
+      <div><dt>체크아웃</dt><dd><b>10:00</b></dd></div>
+      <div><dt>주소</dt><dd>宮古島市平良松原558-3</dd></div>
+      <div><dt>주차</dt><dd>무료</dd></div>
+    </dl>
+    <div class="acts" style="margin-top:10px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=アパートメントホテル11+宮古島" target="_blank" rel="noopener">지도</a></div>
+  </div>
+  <div class="placeholder">방 4개 배정 · 셀프 체크인 방법 · 대욕장 작성 예정</div>
+</section>
+
+<!-- ===================== 먹기 ===================== -->
+<section id="sec-eat">
+  <h2>먹기</h2>
+  <div class="placeholder">날짜별 식당 · 소바집 · 영업시간 작성 예정</div>
+</section>
+
+<!-- ===================== 놀기 ===================== -->
+<section id="sec-play">
+  <h2>놀기</h2>
+  <div class="card">
+    <h3>시기라 황금 온천 <span class="ja">シギラ黄金温泉</span></h3>
+    <dl class="kv">
+      <div><dt>영업</dt><dd>11:00 – 21:30 <small>(쉬는 날 불규칙, 전날 확인)</small></dd></div>
+      <div><dt>요금</dt><dd>어른 2,000엔 · 어린이(4–11세) 1,000엔<br><small>타월 포함</small></dd></div>
+      <div><dt>준비물</dt><dd><b>수영복</b></dd></div>
+    </dl>
+    <div class="acts" style="margin-top:10px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=シギラ黄金温泉" target="_blank" rel="noopener">지도</a><a class="btn tel" href="tel:+81980747340">전화</a></div>
+  </div>
+  <div class="placeholder">관광지 · 액티비티 · 서핑 · 쇼핑 작성 예정</div>
+</section>
+
+<!-- ===================== 준비물 ===================== -->
+<section id="sec-pack">
+  <h2>준비물</h2>
+  <div class="card">
+    <h3>1월 날씨</h3>
+    <p>한국 늦봄·초가을 날씨에 <b>바닷바람</b>이 더해져요. 낮 20도 안팎, 흐리고 비 오는 날이 많아요.</p>
+  </div>
+  <div class="placeholder">옷차림 · 챙길 것 체크리스트 작성 예정</div>
+</section>
+
+<!-- ===================== 연락처 ===================== -->
+<section id="sec-contact">
+  <h2>연락처</h2>
+  <div class="grid c2">
+    <div class="card">
+      <h3>렌터카 점포</h3>
+      <p class="sub">미야코지마 렌터카 시모지시마 공항점 · 10:00 – 18:00</p>
+      <a class="btn tel" href="tel:+81788918225">078-891-8225</a>
+    </div>
+    <div class="card">
+      <h3>일본 긴급 번호</h3>
+      <p>경찰 <b>110</b> · 구급차·소방 <b>119</b></p>
+    </div>
+  </div>
+  <div class="placeholder">호텔 · 가족 대표 연락 작성 예정</div>
+</section>
+
+</main>
+
+<footer>미야코지마 가족여행 안내 · v01</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var tabs = ['home','schedule','move','stay','eat','play','pack','contact'];
+  var links = document.querySelectorAll('nav a');
+
+  function showTab(id){
+    if (tabs.indexOf(id) < 0) id = 'home';
+    tabs.forEach(function(t){ document.getElementById('sec-' + t).classList.toggle('on', t === id); });
+    links.forEach(function(a){
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+
+  function showDay(id){
+    document.querySelectorAll('.day').forEach(function(d){ d.classList.toggle('on', d.id === id); });
+    document.querySelectorAll('.chips button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.day === id ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.chips button').forEach(function(b){
+    b.addEventListener('click', function(){ showDay(b.dataset.day); });
+  });
+  document.querySelectorAll('.day-sum').forEach(function(a){
+    a.addEventListener('click', function(){ showDay(a.dataset.day); });
+  });
+  window.addEventListener('hashchange', function(){ showTab(location.hash.slice(1)); });
+
+  // D-day와 여행 중 "오늘" 날짜 자동 선택
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var start = new Date(2027, 0, 23);
+  var diff = Math.round((start - today) / 86400000);
+  var el = document.getElementById('dday');
+  if (diff > 0) el.textContent = 'D-' + diff;
+  else if (diff > -4) { el.textContent = (1 - diff) + '일째'; document.getElementById('dday-label').textContent = '여행 중이에요'; showDay('d' + (1 - diff)); }
+  else { el.textContent = '다녀왔어요'; document.getElementById('dday-label').textContent = ''; }
+
+  showTab(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
